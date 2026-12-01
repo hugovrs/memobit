@@ -17,7 +17,7 @@ const int ROTACAO = 1;
 
 // Pontuação
 const int PONTOS_POR_FASE = 100;
-const int PONTUACAO_VITORIA = 500;
+const int PONTUACAO_VITORIA = 900;
 
 int pontos = 0;
 
