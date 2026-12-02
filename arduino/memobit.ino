@@ -16,6 +16,10 @@ const int TEMPO_PAUSA = 250;
 
 const int ROTACAO = 1;
 
+// Tempo do pisca-pisca na tela de espera
+const int TEMPO_ESPERA_LIGADO = 600;
+const int TEMPO_ESPERA_DESLIGADO = 300;
+
 // Pontuação
 const int PONTOS_POR_FASE = 100;
 const int PONTUACAO_VITORIA = 900;
@@ -61,6 +65,11 @@ byte triste[8] = {
   B10011001, B10100101, B01000010, B00111100
 };
 
+// Símbolo de "play" (triângulo apontando para a direita)
+byte iniciar[8] = {
+  B11000000, B11110000, B11111100, B11111111,
+  B11111111, B11111100, B11110000, B11000000
+};
 
 byte numeros[9][8] = {
 
@@ -271,6 +280,80 @@ int lerBotao() {
 }
 
 
+// ===== INÍCIO DO JOGO =====
+
+// Retorna true se qualquer um dos três botões estiver apertado
+
+bool algumBotaoApertado() {
+
+  for (int b = 0; b < 3; b++) {
+
+    if (digitalRead(pinos[b]) == LOW) {
+      return true;
+    }
+
+  }
+
+  return false;
+
+}
+
+
+// Fica piscando o símbolo de "play" até algum botão ser apertado
+
+void esperarInicio() {
+
+  Serial.println(">>> Aperte qualquer botao para iniciar");
+
+  bool visivel = true;
+  unsigned long ultimaTroca = millis();
+
+  mostrarDesenho(iniciar);
+
+  while (true) {
+
+    // Pisca o símbolo sem travar a leitura dos botões
+    unsigned long intervalo = visivel ? TEMPO_ESPERA_LIGADO : TEMPO_ESPERA_DESLIGADO;
+
+    if (millis() - ultimaTroca >= intervalo) {
+
+      visivel = !visivel;
+      ultimaTroca = millis();
+
+      if (visivel) {
+        mostrarDesenho(iniciar);
+      } else {
+        lc.clearDisplay(0);
+      }
+
+    }
+
+    // Botão apertado (com debounce)
+    if (algumBotaoApertado()) {
+
+      delay(20);
+
+      if (algumBotaoApertado()) {
+        break;
+      }
+
+    }
+
+  }
+
+  // Espera soltar o botão, para o clique não valer como resposta do jogo
+  while (algumBotaoApertado()) {
+  }
+
+  delay(50);
+
+  lc.clearDisplay(0);
+
+  delay(400);
+
+}
+
+
 // ===== DERROTA =====
 
 void perdeu() {
@@ -281,11 +364,7 @@ void perdeu() {
 
   mostrarDesenho(triste);
 
-  delay(1500);
-
-  lerBotao();
-
-  delay(500);
+  delay(2000);
 
 }
 
@@ -314,11 +393,7 @@ void ganhou() {
 
   mostrarDesenho(feliz);
 
-  delay(1000);
-
-  lerBotao();
-
-  delay(500);
+  delay(2000);
 
 }
 
@@ -347,6 +422,9 @@ void setup() {
 // ===== LOOP PRINCIPAL =====
 
 void loop() {
+
+  // Espera um botão para começar a partida
+  esperarInicio();
 
   pontos = 0;
 
