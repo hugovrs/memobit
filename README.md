@@ -77,13 +77,12 @@ O sistema também apresenta um pódio com as três primeiras posições, permiti
 MemoBit/
 ├── arduino/
 │   └── memobit.ino
-├── web/
-│   └──assets/
-│       └── img/
-│           └── logo.png
-│   ├── index.html
-│   ├── main.js
-│   └── style.css
+├── assets/
+│   └── img/
+│       └── logo.png
+├── index.html
+├── main.js
+├── style.css
 └── README.md
 </pre>
 
