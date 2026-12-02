@@ -80,10 +80,10 @@ MemoBit/
 ├── assets/
 │   └── img/
 │       └── logo.png
+├── README.md
 ├── index.html
 ├── main.js
-├── style.css
-└── README.md
+└── style.css
 </pre>
 
 ## 🚀 Objetivo do projeto
