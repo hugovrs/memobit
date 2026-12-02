@@ -1,4 +1,4 @@
-/* MEMORY GAME RANKING
+/* MEMOBIT
 Arduino + HTML + CSS + JavaScript */
 
 
