@@ -1,7 +1,5 @@
-/* =================================
-   MEMORY GAME RANKING
-   Arduino + HTML + CSS + JavaScript
-================================= */
+/* MEMORY GAME RANKING
+Arduino + HTML + CSS + JavaScript */
 
 
 /* ===== BANCO DE DADOS LOCAL ===== */
