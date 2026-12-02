@@ -1,3 +1,4 @@
+// Biblioteca para display MAX7219
 #include <LedControl.h>
 
 // DIN, CLK, CS, quantidade de displays
