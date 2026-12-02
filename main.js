@@ -1,6 +1,7 @@
 /* MEMOBIT
 Arduino + HTML + CSS + JavaScript */
 
+/* Essa é toda a lógica da conexão arduino e ranking */
 
 /* ===== BANCO DE DADOS LOCAL ===== */
 
